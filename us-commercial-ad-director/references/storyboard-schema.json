@@ -1,0 +1,508 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Internal commercial ad production storyboard manifest (not a model API)",
+  "description": "Versioned source of truth. No model capability or asset authenticity is implied.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "campaign",
+    "global_style",
+    "assets",
+    "locks",
+    "claims",
+    "contact_sheet",
+    "shots"
+  ],
+  "properties": {
+    "schema_version": {
+      "enum": [
+        "1.1"
+      ]
+    },
+    "campaign": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "name",
+        "sku",
+        "placement",
+        "ratio",
+        "total_ms",
+        "script_status"
+      ],
+      "properties": {
+        "name": {
+          "type": "string",
+          "minLength": 1
+        },
+        "sku": {
+          "type": "string",
+          "minLength": 1
+        },
+        "placement": {
+          "type": "string",
+          "minLength": 1
+        },
+        "ratio": {
+          "type": "string",
+          "pattern": "^[1-9][0-9]*:[1-9][0-9]*$"
+        },
+        "total_ms": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "script_status": {
+          "enum": [
+            "pending",
+            "approved",
+            "rejected"
+          ]
+        }
+      }
+    },
+    "global_style": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "palette",
+        "light",
+        "look",
+        "time_and_place"
+      ],
+      "properties": {
+        "palette": {
+          "type": "string",
+          "minLength": 1
+        },
+        "light": {
+          "type": "string",
+          "minLength": 1
+        },
+        "look": {
+          "type": "string",
+          "minLength": 1
+        },
+        "time_and_place": {
+          "type": "string",
+          "minLength": 1
+        }
+      }
+    },
+    "assets": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "id",
+          "role",
+          "ref",
+          "version",
+          "truth",
+          "status"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9_-]*$"
+          },
+          "role": {
+            "enum": [
+              "product_photo",
+              "product_plate",
+              "character",
+              "environment",
+              "style",
+              "keyframe",
+              "live_action",
+              "verified_3d",
+              "screen_capture",
+              "evidence_reference"
+            ]
+          },
+          "ref": {
+            "type": "string",
+            "minLength": 1
+          },
+          "version": {
+            "type": "string",
+            "minLength": 1
+          },
+          "truth": {
+            "enum": [
+              "real",
+              "verified_3d",
+              "generated",
+              "reference_only"
+            ]
+          },
+          "status": {
+            "enum": [
+              "pending",
+              "approved",
+              "rejected"
+            ]
+          }
+        }
+      }
+    },
+    "locks": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "id",
+          "attribute",
+          "value",
+          "asset_ids",
+          "status",
+          "level"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9_-]*$"
+          },
+          "attribute": {
+            "type": "string",
+            "minLength": 1
+          },
+          "value": {
+            "type": "string",
+            "minLength": 1
+          },
+          "asset_ids": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "pattern": "^[A-Za-z0-9][A-Za-z0-9_-]*$"
+            },
+            "uniqueItems": true
+          },
+          "status": {
+            "enum": [
+              "pending",
+              "approved",
+              "rejected"
+            ]
+          },
+          "level": {
+            "enum": [
+              "hard",
+              "soft"
+            ]
+          }
+        }
+      }
+    },
+    "claims": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "id",
+          "text",
+          "evidence_ids",
+          "status"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9_-]*$"
+          },
+          "text": {
+            "type": "string",
+            "minLength": 1
+          },
+          "evidence_ids": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "pattern": "^[A-Za-z0-9][A-Za-z0-9_-]*$"
+            },
+            "uniqueItems": true
+          },
+          "status": {
+            "enum": [
+              "pending",
+              "approved",
+              "rejected"
+            ]
+          }
+        }
+      }
+    },
+    "contact_sheet": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "enabled",
+        "rows",
+        "cols",
+        "tile_ratio"
+      ],
+      "properties": {
+        "enabled": {
+          "type": "boolean"
+        },
+        "rows": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "cols": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "tile_ratio": {
+          "type": "string",
+          "pattern": "^[1-9][0-9]*:[1-9][0-9]*$"
+        }
+      }
+    },
+    "shots": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "id",
+          "stage",
+          "in_ms",
+          "out_ms",
+          "goal",
+          "risk",
+          "route",
+          "render_target",
+          "product_view",
+          "reference_ids",
+          "lock_ids",
+          "claim_ids",
+          "fallback",
+          "still",
+          "motion",
+          "post",
+          "qc"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9_-]*$"
+          },
+          "stage": {
+            "enum": [
+              "Hook",
+              "Context",
+              "Solution",
+              "Proof",
+              "Trust",
+              "CTA",
+              "Hero",
+              "Transition"
+            ]
+          },
+          "in_ms": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "out_ms": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "goal": {
+            "type": "string",
+            "minLength": 1
+          },
+          "risk": {
+            "enum": [
+              "R0",
+              "R1",
+              "R2",
+              "R3"
+            ]
+          },
+          "route": {
+            "enum": [
+              "background_generation",
+              "reference_edit",
+              "composite",
+              "live_action",
+              "verified_cgi"
+            ]
+          },
+          "render_target": {
+            "enum": [
+              "full_frame",
+              "background_only",
+              "none"
+            ]
+          },
+          "product_view": {
+            "enum": [
+              "known",
+              "unknown",
+              "none"
+            ]
+          },
+          "reference_ids": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "pattern": "^[A-Za-z0-9][A-Za-z0-9_-]*$"
+            },
+            "uniqueItems": true
+          },
+          "lock_ids": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "pattern": "^[A-Za-z0-9][A-Za-z0-9_-]*$"
+            },
+            "uniqueItems": true
+          },
+          "claim_ids": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "pattern": "^[A-Za-z0-9][A-Za-z0-9_-]*$"
+            },
+            "uniqueItems": true
+          },
+          "fallback": {
+            "type": "string",
+            "minLength": 1
+          },
+          "still": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "composition",
+              "subject_pose",
+              "environment",
+              "lighting",
+              "edit_scope"
+            ],
+            "properties": {
+              "composition": {
+                "type": "string",
+                "minLength": 1
+              },
+              "subject_pose": {
+                "type": "string",
+                "minLength": 1
+              },
+              "environment": {
+                "type": "string",
+                "minLength": 1
+              },
+              "lighting": {
+                "type": "string",
+                "minLength": 1
+              },
+              "edit_scope": {
+                "type": "string",
+                "minLength": 1
+              }
+            }
+          },
+          "motion": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "camera",
+              "action",
+              "start_state",
+              "end_state",
+              "first_frame_id",
+              "last_frame_id"
+            ],
+            "properties": {
+              "camera": {
+                "type": "string",
+                "minLength": 1
+              },
+              "action": {
+                "type": "string",
+                "minLength": 1
+              },
+              "start_state": {
+                "type": "string",
+                "minLength": 1
+              },
+              "end_state": {
+                "type": "string",
+                "minLength": 1
+              },
+              "first_frame_id": {
+                "anyOf": [
+                  {
+                    "type": "string",
+                    "pattern": "^[A-Za-z0-9][A-Za-z0-9_-]*$"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "last_frame_id": {
+                "anyOf": [
+                  {
+                    "type": "string",
+                    "pattern": "^[A-Za-z0-9][A-Za-z0-9_-]*$"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              }
+            }
+          },
+          "post": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "overlay",
+              "audio"
+            ],
+            "properties": {
+              "overlay": {
+                "type": "string"
+              },
+              "audio": {
+                "type": "string"
+              }
+            }
+          },
+          "qc": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "status",
+              "checks"
+            ],
+            "properties": {
+              "status": {
+                "enum": [
+                  "pending",
+                  "approved",
+                  "rejected"
+                ]
+              },
+              "checks": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "minItems": 1
+              }
+            }
+          }
+        }
+      },
+      "minItems": 1
+    }
+  }
+}

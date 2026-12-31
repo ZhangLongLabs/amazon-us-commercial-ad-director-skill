@@ -1,0 +1,236 @@
+{
+  "schema_version": "1.1",
+  "campaign": {
+    "name": "FICTIONAL desk-product illustration; planning only",
+    "sku": "EXAMPLE-01",
+    "placement": "Amazon US SBV product-detail-page landing (verify current placement)",
+    "ratio": "16:9",
+    "total_ms": 15000,
+    "script_status": "pending"
+  },
+  "global_style": {
+    "palette": "neutral oak, warm off-white, graphite accents; preserve actual product color",
+    "light": "soft motivated daylight from camera left",
+    "look": "clean, realistic premium commercial photography",
+    "time_and_place": "morning in a compact American home office"
+  },
+  "assets": [
+    {
+      "id": "P01",
+      "role": "product_photo",
+      "ref": "PLACEHOLDER: user original front-view photo needed",
+      "version": "pending",
+      "truth": "real",
+      "status": "pending"
+    },
+    {
+      "id": "E01",
+      "role": "environment",
+      "ref": "PLACEHOLDER: approved empty desk background needed",
+      "version": "pending",
+      "truth": "reference_only",
+      "status": "pending"
+    }
+  ],
+  "locks": [
+    {
+      "id": "L01",
+      "attribute": "visible silhouette, proportions and printed markings",
+      "value": "Match supplied and verified P01 exactly; unknown until provided",
+      "asset_ids": [
+        "P01"
+      ],
+      "status": "pending",
+      "level": "hard"
+    }
+  ],
+  "claims": [],
+  "contact_sheet": {
+    "enabled": true,
+    "rows": 2,
+    "cols": 2,
+    "tile_ratio": "16:9"
+  },
+  "shots": [
+    {
+      "id": "S01",
+      "stage": "Hook",
+      "in_ms": 0,
+      "out_ms": 3000,
+      "goal": "Introduce product visually.",
+      "risk": "R2",
+      "route": "composite",
+      "render_target": "background_only",
+      "product_view": "known",
+      "reference_ids": [
+        "P01",
+        "E01"
+      ],
+      "lock_ids": [
+        "L01"
+      ],
+      "claim_ids": [],
+      "fallback": "Keep planning only; obtain actual known-angle product plate and dimensions before rendering.",
+      "still": {
+        "composition": "front-facing medium product placement at approved viewpoint",
+        "subject_pose": "real P01 centered; reserve empty product area in generated backdrop",
+        "environment": "same approved compact office desk, keep background layout",
+        "lighting": "soft window key camera left, subtle natural shadows",
+        "edit_scope": "Generate backdrop only; place real product plate separately in compositing."
+      },
+      "motion": {
+        "camera": "locked camera; optional uniform digital push on finished composite",
+        "action": "Soft curtain movement on the background only.",
+        "start_state": "approved composition",
+        "end_state": "same product pose and layout; hold final composition",
+        "first_frame_id": null,
+        "last_frame_id": null
+      },
+      "post": {
+        "overlay": "[Verified product name in post]",
+        "audio": "subtle room tone and original licensed-to-project sound design, to be arranged"
+      },
+      "qc": {
+        "status": "pending",
+        "checks": [
+          "compare all visible product geometry and markings to original P01",
+          "verify desk scale, shadows and no generated product"
+        ]
+      }
+    },
+    {
+      "id": "S02",
+      "stage": "Context",
+      "in_ms": 3000,
+      "out_ms": 6000,
+      "goal": "Establish plausible use environment without a performance claim.",
+      "risk": "R0",
+      "route": "background_generation",
+      "render_target": "full_frame",
+      "product_view": "none",
+      "reference_ids": [
+        "E01"
+      ],
+      "lock_ids": [],
+      "claim_ids": [],
+      "fallback": "Use a simple approved empty desk plate.",
+      "still": {
+        "composition": "wide empty desk matching the approved layout",
+        "subject_pose": "no product; notebook and desk in frame",
+        "environment": "same approved compact office desk, keep background layout",
+        "lighting": "soft window key camera left, subtle natural shadows",
+        "edit_scope": "Generate environment only, without the product."
+      },
+      "motion": {
+        "camera": "locked camera; optional uniform digital push on finished composite",
+        "action": "A subtle window curtain movement.",
+        "start_state": "approved composition",
+        "end_state": "same desk layout; hold final composition",
+        "first_frame_id": null,
+        "last_frame_id": null
+      },
+      "post": {
+        "overlay": "",
+        "audio": "subtle room tone and original licensed-to-project sound design, to be arranged"
+      },
+      "qc": {
+        "status": "pending",
+        "checks": [
+          "verify same desk layout and left-side light"
+        ]
+      }
+    },
+    {
+      "id": "S03",
+      "stage": "Hero",
+      "in_ms": 6000,
+      "out_ms": 11500,
+      "goal": "Show known physical appearance without adding features.",
+      "risk": "R2",
+      "route": "composite",
+      "render_target": "background_only",
+      "product_view": "known",
+      "reference_ids": [
+        "P01",
+        "E01"
+      ],
+      "lock_ids": [
+        "L01"
+      ],
+      "claim_ids": [],
+      "fallback": "Keep planning only; obtain actual known-angle product plate and dimensions before rendering.",
+      "still": {
+        "composition": "front-view tighter framing using same real plate; not a new angle",
+        "subject_pose": "same P01, stationary",
+        "environment": "same approved compact office desk, keep background layout",
+        "lighting": "soft window key camera left, subtle natural shadows",
+        "edit_scope": "Generate backdrop only; place real product plate separately in compositing."
+      },
+      "motion": {
+        "camera": "locked camera; optional uniform digital push on finished composite",
+        "action": "Locked background, subtle motivated light variation; product stays on separate layer.",
+        "start_state": "approved composition",
+        "end_state": "same product pose and layout; hold final composition",
+        "first_frame_id": null,
+        "last_frame_id": null
+      },
+      "post": {
+        "overlay": "",
+        "audio": "subtle room tone and original licensed-to-project sound design, to be arranged"
+      },
+      "qc": {
+        "status": "pending",
+        "checks": [
+          "compare all visible product geometry and markings to original P01",
+          "verify desk scale, shadows and no generated product"
+        ]
+      }
+    },
+    {
+      "id": "S04",
+      "stage": "CTA",
+      "in_ms": 11500,
+      "out_ms": 15000,
+      "goal": "Brand and product recognition.",
+      "risk": "R2",
+      "route": "composite",
+      "render_target": "background_only",
+      "product_view": "known",
+      "reference_ids": [
+        "P01",
+        "E01"
+      ],
+      "lock_ids": [
+        "L01"
+      ],
+      "claim_ids": [],
+      "fallback": "Keep planning only; obtain actual known-angle product plate and dimensions before rendering.",
+      "still": {
+        "composition": "clean front hero with safe graphics area",
+        "subject_pose": "same P01, stationary",
+        "environment": "same approved compact office desk, keep background layout",
+        "lighting": "soft window key camera left, subtle natural shadows",
+        "edit_scope": "Generate backdrop only; place real product plate separately in compositing."
+      },
+      "motion": {
+        "camera": "locked camera; optional uniform digital push on finished composite",
+        "action": "Static background; hold for end-card compositing.",
+        "start_state": "approved composition",
+        "end_state": "same product pose and layout; hold final composition",
+        "first_frame_id": null,
+        "last_frame_id": null
+      },
+      "post": {
+        "overlay": "[Verified brand in post]",
+        "audio": "subtle room tone and original licensed-to-project sound design, to be arranged"
+      },
+      "qc": {
+        "status": "pending",
+        "checks": [
+          "compare all visible product geometry and markings to original P01",
+          "verify desk scale, shadows and no generated product"
+        ]
+      }
+    }
+  ]
+}

@@ -1,0 +1,13 @@
+interface:
+  display_name: 美国本土商业广告导演
+  short_description: 面向美国市场的广告策划、产品精准控图、电影分镜、AI视频制作与转化验收
+  default_prompt: 使用 $us-commercial-ad-director，根据产品资料策划美国本土广告并输出可执行的分镜和精准控图方案。
+  icon_small: assets/icon.svg
+  icon_large: assets/icon.svg
+policy:
+  products:
+  - chatgpt
+  - codex
+  - api
+  - atlas
+  allow_implicit_invocation: true
